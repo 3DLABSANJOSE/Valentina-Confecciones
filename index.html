@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -71,7 +70,7 @@
     .bubble-card {
       position: relative;
       width: 100%;
-      padding: clamp(24px, 4vh, 32px) clamp(14px, 4vw, 20px) clamp(18px, 3.2vh, 26px);
+      padding: clamp(26px, 4.2vh, 34px) clamp(14px, 4vw, 20px) clamp(18px, 3.2vh, 26px);
       border-radius: 26px;
       background:
         repeating-linear-gradient(
@@ -105,14 +104,14 @@
       justify-content: center;
       text-align: center;
       width: 100%;
-      min-height: clamp(112px, 28vw, 138px);
-      padding-top: 8px;
+      min-height: clamp(128px, 31vw, 152px);
+      padding-top: 12px;
     }
 
     .brand-logo {
       position: relative;
       z-index: 2;
-      width: clamp(104px, 31vw, 134px);
+      width: clamp(98px, 28vw, 124px);
       height: auto;
       object-fit: contain;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
@@ -125,55 +124,55 @@
       user-select: none;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.78));
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.82));
       will-change: transform, opacity;
     }
 
     /* 1. Polo -> Zona verde (izquierda del logo) */
     .garment-polo {
-      left: clamp(2px, 1.5vw, 8px);
-      top: 50%;
-      width: clamp(72px, 21vw, 92px);
+      left: clamp(0px, 0.8vw, 4px);
+      top: 52%;
+      width: clamp(90px, 26vw, 114px);
       z-index: 1;
       animation:
-        landPolo 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
-        idleBobPolo 4.2s ease-in-out 1.35s infinite;
+        landPolo 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
+        idleBobPolo 4.6s ease-in-out 2.25s infinite;
     }
 
     /* 2. Gorra -> Coronando la V del logo (arriba) */
     .garment-gorra {
       left: 50%;
-      top: clamp(-14px, -2.5vw, -8px);
-      width: clamp(54px, 15.5vw, 68px);
+      top: clamp(-18px, -3.5vw, -12px);
+      width: clamp(68px, 19.5vw, 86px);
       z-index: 3;
       animation:
-        landGorra 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both,
-        idleBobGorra 4.6s ease-in-out 1.5s infinite;
+        landGorra 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both,
+        idleBobGorra 5.0s ease-in-out 2.7s infinite;
     }
 
     /* 3. Chaleco -> Zona lila (derecha del logo) */
     .garment-chaleco {
-      right: clamp(2px, 1.5vw, 8px);
-      top: 50%;
-      width: clamp(72px, 21vw, 92px);
+      right: clamp(0px, 0.8vw, 4px);
+      top: 52%;
+      width: clamp(90px, 26vw, 114px);
       z-index: 1;
       animation:
-        landChaleco 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both,
-        idleBobChaleco 4.4s ease-in-out 1.65s infinite;
+        landChaleco 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both,
+        idleBobChaleco 4.8s ease-in-out 2.95s infinite;
     }
 
-    /* Animaciones de entrada flotante y aterrizaje suave */
+    /* Animaciones de entrada flotante suave y pausada */
     @keyframes landPolo {
       0% {
         opacity: 0;
-        transform: translate(-48px, -85%) rotate(-16deg) scale(0.75);
+        transform: translate(-58px, -88%) rotate(-18deg) scale(0.72);
       }
-      70% {
+      72% {
         opacity: 1;
-        transform: translate(3px, -48%) rotate(-4deg) scale(1.02);
+        transform: translate(3px, -49%) rotate(-4.5deg) scale(1.02);
       }
       100% {
-        opacity: 0.96;
+        opacity: 0.98;
         transform: translate(0, -50%) rotate(-6deg) scale(1);
       }
     }
@@ -181,14 +180,14 @@
     @keyframes landGorra {
       0% {
         opacity: 0;
-        transform: translate(-65%, -42px) rotate(-22deg) scale(0.72);
+        transform: translate(-65%, -52px) rotate(-24deg) scale(0.7);
       }
-      70% {
+      72% {
         opacity: 1;
         transform: translate(-56%, 3px) rotate(-10deg) scale(1.03);
       }
       100% {
-        opacity: 0.98;
+        opacity: 0.99;
         transform: translate(-58%, 0) rotate(-12deg) scale(1);
       }
     }
@@ -196,14 +195,14 @@
     @keyframes landChaleco {
       0% {
         opacity: 0;
-        transform: translate(48px, -85%) rotate(16deg) scale(0.75);
+        transform: translate(58px, -88%) rotate(18deg) scale(0.72);
       }
-      70% {
+      72% {
         opacity: 1;
-        transform: translate(-3px, -48%) rotate(4deg) scale(1.02);
+        transform: translate(-3px, -49%) rotate(4.5deg) scale(1.02);
       }
       100% {
-        opacity: 0.96;
+        opacity: 0.98;
         transform: translate(0, -50%) rotate(6deg) scale(1);
       }
     }
@@ -211,17 +210,17 @@
     /* Respiración suave una vez instaladas */
     @keyframes idleBobPolo {
       0%, 100% { transform: translate(0, -50%) rotate(-6deg); }
-      50% { transform: translate(0, calc(-50% - 4px)) rotate(-4.5deg); }
+      50% { transform: translate(0, calc(-50% - 4.5px)) rotate(-4.2deg); }
     }
 
     @keyframes idleBobGorra {
       0%, 100% { transform: translate(-58%, 0) rotate(-12deg); }
-      50% { transform: translate(-58%, -3.5px) rotate(-10deg); }
+      50% { transform: translate(-58%, -4px) rotate(-10deg); }
     }
 
     @keyframes idleBobChaleco {
       0%, 100% { transform: translate(0, -50%) rotate(6deg); }
-      50% { transform: translate(0, calc(-50% - 4px)) rotate(4.5deg); }
+      50% { transform: translate(0, calc(-50% - 4.5px)) rotate(4.2deg); }
     }
 
     .stitch-divider {
@@ -381,13 +380,14 @@
       --glow-color: rgba(255, 23, 68, 0.32);
     }
 
-    /* Footer externo debajo del burbujón con mini logo de 3D LAB */
+    /* Footer externo clickeable hacia el TikTok de 3D LAB */
     .woven-tag {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 5px 12px;
+      text-decoration: none;
       background: rgba(12, 13, 18, 0.86);
       border: 1px dashed rgba(255, 255, 255, 0.22);
       border-radius: 999px;
@@ -398,6 +398,19 @@
       color: rgba(255, 255, 255, 0.68);
       text-align: center;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .woven-tag:hover,
+    .woven-tag:focus-visible {
+      transform: translateY(-1px);
+      color: #ffffff;
+      border-color: rgba(0, 188, 212, 0.55);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 188, 212, 0.25);
+    }
+
+    .woven-tag:active {
+      transform: scale(0.98);
     }
 
     .woven-logo {
@@ -429,21 +442,21 @@
     @media (max-width: 360px) {
       .bubble-card {
         border-radius: 20px;
-        padding: 20px 11px 14px;
+        padding: 22px 11px 14px;
       }
       .brand-header {
-        min-height: 98px;
+        min-height: 112px;
       }
       .brand-logo {
-        width: 92px;
+        width: 86px;
       }
       .garment-polo,
       .garment-chaleco {
-        width: 62px;
+        width: 76px;
       }
       .garment-gorra {
-        width: 48px;
-        top: -10px;
+        width: 58px;
+        top: -13px;
       }
       .patch-btn {
         padding: 8px 10px;
@@ -585,14 +598,20 @@
 
     </section>
 
-    <footer class="woven-tag">
+    <a
+      href="https://www.tiktok.com/@3dlab.sanjose?_r=1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="woven-tag"
+      aria-label="TikTok de 3D LAB"
+    >
       <img
         src="logo_3dlab.png"
         alt="3D LAB"
         class="woven-logo"
       />
       <span>Powered by <strong>3D LAB</strong></span>
-    </footer>
+    </a>
   </main>
 
 </body>
