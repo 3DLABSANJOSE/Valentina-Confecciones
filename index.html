@@ -95,7 +95,7 @@
       overflow: visible;
     }
 
-    /* Zona superior donde conviven el logo central y las 3 prendas flotantes */
+    /* Zona superior donde conviven el logo central y las 3 prendas */
     .brand-header {
       position: relative;
       display: flex;
@@ -117,7 +117,7 @@
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
     }
 
-    /* Prendas flotantes */
+    /* Prendas con transición estilo edición de video */
     .garment-float {
       position: absolute;
       pointer-events: none;
@@ -128,48 +128,47 @@
       will-change: transform, opacity;
     }
 
-    /* 1. Polo -> Zona verde (izquierda del logo) */
+    /* 1. Polo -> Zoom out pausado en su lugar izquierdo */
     .garment-polo {
       left: clamp(0px, 0.8vw, 4px);
       top: 52%;
       width: clamp(90px, 26vw, 114px);
       z-index: 1;
       animation:
-        landPolo 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
-        idleBobPolo 4.6s ease-in-out 2.25s infinite;
+        zoomOutPolo 2.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both,
+        idleBobPolo 4.8s ease-in-out 3.1s infinite;
     }
 
-    /* 2. Gorra -> Coronando la V del logo (arriba) */
+    /* 2. Gorra -> Baja suavemente desde arriba con leve zoom out */
     .garment-gorra {
       left: 50%;
       top: clamp(-18px, -3.5vw, -12px);
       width: clamp(68px, 19.5vw, 86px);
       z-index: 3;
       animation:
-        landGorra 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both,
-        idleBobGorra 5.0s ease-in-out 2.7s infinite;
+        dropZoomGorra 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both,
+        idleBobGorra 5.2s ease-in-out 3.7s infinite;
     }
 
-    /* 3. Chaleco -> Zona lila (derecha del logo) */
+    /* 3. Chaleco -> Zoom out pausado en su lugar derecho */
     .garment-chaleco {
       right: clamp(0px, 0.8vw, 4px);
       top: 52%;
       width: clamp(90px, 26vw, 114px);
       z-index: 1;
       animation:
-        landChaleco 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both,
-        idleBobChaleco 4.8s ease-in-out 2.95s infinite;
+        zoomOutChaleco 2.7s cubic-bezier(0.16, 1, 0.3, 1) 1.35s both,
+        idleBobChaleco 5.0s ease-in-out 4.1s infinite;
     }
 
-    /* Animaciones de entrada flotante suave y pausada */
-    @keyframes landPolo {
+    /* Zoom out: arranca grande y se asienta suavemente a escala 1 */
+    @keyframes zoomOutPolo {
       0% {
         opacity: 0;
-        transform: translate(-58px, -88%) rotate(-18deg) scale(0.72);
+        transform: translate(0, -50%) rotate(-6deg) scale(1.42);
       }
-      72% {
-        opacity: 1;
-        transform: translate(3px, -49%) rotate(-4.5deg) scale(1.02);
+      45% {
+        opacity: 0.85;
       }
       100% {
         opacity: 0.98;
@@ -177,14 +176,14 @@
       }
     }
 
-    @keyframes landGorra {
+    /* Bajada desde arriba + zoom out suave para la gorra */
+    @keyframes dropZoomGorra {
       0% {
         opacity: 0;
-        transform: translate(-65%, -52px) rotate(-24deg) scale(0.7);
+        transform: translate(-58%, -44px) rotate(-12deg) scale(1.36);
       }
-      72% {
-        opacity: 1;
-        transform: translate(-56%, 3px) rotate(-10deg) scale(1.03);
+      45% {
+        opacity: 0.88;
       }
       100% {
         opacity: 0.99;
@@ -192,14 +191,13 @@
       }
     }
 
-    @keyframes landChaleco {
+    @keyframes zoomOutChaleco {
       0% {
         opacity: 0;
-        transform: translate(58px, -88%) rotate(18deg) scale(0.72);
+        transform: translate(0, -50%) rotate(6deg) scale(1.42);
       }
-      72% {
-        opacity: 1;
-        transform: translate(-3px, -49%) rotate(4.5deg) scale(1.02);
+      45% {
+        opacity: 0.85;
       }
       100% {
         opacity: 0.98;
@@ -207,20 +205,20 @@
       }
     }
 
-    /* Respiración suave una vez instaladas */
+    /* Respiración suave una vez asentadas */
     @keyframes idleBobPolo {
-      0%, 100% { transform: translate(0, -50%) rotate(-6deg); }
-      50% { transform: translate(0, calc(-50% - 4.5px)) rotate(-4.2deg); }
+      0%, 100% { transform: translate(0, -50%) rotate(-6deg) scale(1); }
+      50% { transform: translate(0, calc(-50% - 4px)) rotate(-4.5deg) scale(1.015); }
     }
 
     @keyframes idleBobGorra {
-      0%, 100% { transform: translate(-58%, 0) rotate(-12deg); }
-      50% { transform: translate(-58%, -4px) rotate(-10deg); }
+      0%, 100% { transform: translate(-58%, 0) rotate(-12deg) scale(1); }
+      50% { transform: translate(-58%, -3.5px) rotate(-10.5deg) scale(1.015); }
     }
 
     @keyframes idleBobChaleco {
-      0%, 100% { transform: translate(0, -50%) rotate(6deg); }
-      50% { transform: translate(0, calc(-50% - 4.5px)) rotate(4.2deg); }
+      0%, 100% { transform: translate(0, -50%) rotate(6deg) scale(1); }
+      50% { transform: translate(0, calc(-50% - 4px)) rotate(4.5deg) scale(1.015); }
     }
 
     .stitch-divider {
@@ -483,14 +481,14 @@
     <section class="bubble-card" aria-label="Enlaces oficiales de Valentina Confecciones">
 
       <header class="brand-header">
-        <!-- Polo en zona izquierda (marca verde) -->
+        <!-- Polo con zoom out suave -->
         <img
           src="1_Polo.png"
           alt="Polo Valentina Confecciones"
           class="garment-float garment-polo"
         />
 
-        <!-- Gorra coronando la V del logo -->
+        <!-- Gorra bajando desde arriba con leve zoom out -->
         <img
           src="1_Gorra.png"
           alt="Gorra Valentina Confecciones"
@@ -504,7 +502,7 @@
           class="brand-logo"
         />
 
-        <!-- Chaleco en zona derecha (marca lila) -->
+        <!-- Chaleco con zoom out suave -->
         <img
           src="1_chaleco.png"
           alt="Chaleco Valentina Confecciones"
