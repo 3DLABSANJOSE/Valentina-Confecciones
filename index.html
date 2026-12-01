@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -34,11 +35,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px 10px 24px;
+      padding: clamp(12px, 3vh, 24px) clamp(12px, 4vw, 20px);
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(233, 30, 99, 0.15), transparent 45%),
-        radial-gradient(circle at 82% 78%, rgba(0, 188, 212, 0.14), transparent 45%),
+        radial-gradient(circle at 18% 22%, rgba(233, 30, 99, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(0, 188, 212, 0.15), transparent 45%),
         repeating-linear-gradient(
           45deg,
           rgba(255, 255, 255, 0.014) 0px,
@@ -55,67 +56,178 @@
         );
     }
 
-    .jersey-stage {
-      position: relative;
+    .mobile-stage {
       width: 100%;
-      max-width: 680px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: clamp(10px, 1.8vh, 14px);
+      animation: fadeUp 0.55s ease-out both;
     }
 
-    .jersey-bg-wrapper {
+    /* Burbujón rectangular adaptado a pantalla de celular */
+    .bubble-card {
       position: relative;
       width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .jersey-base-img {
-      width: 100%;
-      height: auto;
-      max-height: 88dvh;
-      object-fit: contain;
-      display: block;
-      user-select: none;
-      pointer-events: none;
-    }
-
-    .jersey-print-area {
-      position: absolute;
-      top: 19.5%;
-      bottom: 8.5%;
-      width: 46%;
-      max-width: 290px;
-      min-width: 185px;
+      padding: clamp(24px, 4vh, 32px) clamp(14px, 4vw, 20px) clamp(18px, 3.2vh, 26px);
+      border-radius: 26px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(165deg, rgba(22, 23, 31, 0.92), rgba(10, 11, 16, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(233, 30, 99, 0.10),
+        0 0 28px rgba(0, 188, 212, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      z-index: 20;
+      gap: clamp(10px, 1.8vh, 14px);
+      overflow: visible;
     }
 
+    /* Zona superior donde conviven el logo central y las 3 prendas flotantes */
     .brand-header {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
+      width: 100%;
+      min-height: clamp(112px, 28vw, 138px);
+      padding-top: 8px;
     }
 
     .brand-logo {
-      width: 134px;
-      max-width: 88%;
+      position: relative;
+      z-index: 2;
+      width: clamp(104px, 31vw, 134px);
       height: auto;
       object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+    }
+
+    /* Prendas flotantes */
+    .garment-float {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.78));
+      will-change: transform, opacity;
+    }
+
+    /* 1. Polo -> Zona verde (izquierda del logo) */
+    .garment-polo {
+      left: clamp(2px, 1.5vw, 8px);
+      top: 50%;
+      width: clamp(72px, 21vw, 92px);
+      z-index: 1;
+      animation:
+        landPolo 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
+        idleBobPolo 4.2s ease-in-out 1.35s infinite;
+    }
+
+    /* 2. Gorra -> Coronando la V del logo (arriba) */
+    .garment-gorra {
+      left: 50%;
+      top: clamp(-14px, -2.5vw, -8px);
+      width: clamp(54px, 15.5vw, 68px);
+      z-index: 3;
+      animation:
+        landGorra 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both,
+        idleBobGorra 4.6s ease-in-out 1.5s infinite;
+    }
+
+    /* 3. Chaleco -> Zona lila (derecha del logo) */
+    .garment-chaleco {
+      right: clamp(2px, 1.5vw, 8px);
+      top: 50%;
+      width: clamp(72px, 21vw, 92px);
+      z-index: 1;
+      animation:
+        landChaleco 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both,
+        idleBobChaleco 4.4s ease-in-out 1.65s infinite;
+    }
+
+    /* Animaciones de entrada flotante y aterrizaje suave */
+    @keyframes landPolo {
+      0% {
+        opacity: 0;
+        transform: translate(-48px, -85%) rotate(-16deg) scale(0.75);
+      }
+      70% {
+        opacity: 1;
+        transform: translate(3px, -48%) rotate(-4deg) scale(1.02);
+      }
+      100% {
+        opacity: 0.96;
+        transform: translate(0, -50%) rotate(-6deg) scale(1);
+      }
+    }
+
+    @keyframes landGorra {
+      0% {
+        opacity: 0;
+        transform: translate(-65%, -42px) rotate(-22deg) scale(0.72);
+      }
+      70% {
+        opacity: 1;
+        transform: translate(-56%, 3px) rotate(-10deg) scale(1.03);
+      }
+      100% {
+        opacity: 0.98;
+        transform: translate(-58%, 0) rotate(-12deg) scale(1);
+      }
+    }
+
+    @keyframes landChaleco {
+      0% {
+        opacity: 0;
+        transform: translate(48px, -85%) rotate(16deg) scale(0.75);
+      }
+      70% {
+        opacity: 1;
+        transform: translate(-3px, -48%) rotate(4deg) scale(1.02);
+      }
+      100% {
+        opacity: 0.96;
+        transform: translate(0, -50%) rotate(6deg) scale(1);
+      }
+    }
+
+    /* Respiración suave una vez instaladas */
+    @keyframes idleBobPolo {
+      0%, 100% { transform: translate(0, -50%) rotate(-6deg); }
+      50% { transform: translate(0, calc(-50% - 4px)) rotate(-4.5deg); }
+    }
+
+    @keyframes idleBobGorra {
+      0%, 100% { transform: translate(-58%, 0) rotate(-12deg); }
+      50% { transform: translate(-58%, -3.5px) rotate(-10deg); }
+    }
+
+    @keyframes idleBobChaleco {
+      0%, 100% { transform: translate(0, -50%) rotate(6deg); }
+      50% { transform: translate(0, calc(-50% - 4px)) rotate(4.5deg); }
     }
 
     .stitch-divider {
-      width: 74%;
+      width: 76%;
       border: none;
-      border-top: 1.5px dashed rgba(255, 255, 255, 0.24);
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.22);
       margin: 2px 0;
     }
 
@@ -123,20 +235,19 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: clamp(8px, 1.4vh, 11px);
     }
 
-    /* Parche / Estampado textil semi-integrado sobre la tela */
+    /* Parche / Botón de enlace */
     .patch-btn {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 11px;
       width: 100%;
-      padding: 7px 11px;
+      padding: clamp(9px, 1.4vh, 12px) 13px;
       text-decoration: none;
       color: var(--text-main);
-      opacity: 1;
       background:
         repeating-linear-gradient(
           45deg,
@@ -145,32 +256,27 @@
           transparent 1px,
           transparent 4px
         ),
-        linear-gradient(155deg, rgba(22, 23, 29, 0.86), rgba(10, 11, 15, 0.94));
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+        linear-gradient(155deg, rgba(25, 27, 35, 0.86), rgba(12, 13, 18, 0.94));
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow:
         0 5px 12px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
         inset 0 -1px 2px rgba(0, 0, 0, 0.65);
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       overflow: hidden;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: left;
     }
 
-    /* Pespunte / costura perimetral del parche */
     .patch-btn::before {
       content: "";
       position: absolute;
-      inset: 2.5px;
-      border-radius: 9px;
-      border: 1px dashed rgba(255, 255, 255, 0.26);
+      inset: 3px;
+      border-radius: 11px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
       pointer-events: none;
       transition: border-color 0.2s ease;
     }
 
-    /* Pequeño acento lateral tipo etiqueta cosida */
     .patch-btn::after {
       content: "";
       position: absolute;
@@ -180,14 +286,14 @@
       width: 3px;
       border-radius: 0 3px 3px 0;
       background: var(--accent-color, var(--magenta));
-      opacity: 0.85;
+      opacity: 0.9;
       transition: opacity 0.2s ease, width 0.2s ease;
     }
 
     .patch-btn:hover,
-    .patch-btn:active {
-      transform: translateY(-2px) scale(1.015);
-      border-color: rgba(255, 255, 255, 0.38);
+    .patch-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.36);
       background:
         repeating-linear-gradient(
           45deg,
@@ -196,14 +302,14 @@
           transparent 1px,
           transparent 4px
         ),
-        linear-gradient(155deg, rgba(30, 32, 40, 0.92), rgba(14, 15, 20, 0.96));
+        linear-gradient(155deg, rgba(32, 35, 45, 0.92), rgba(15, 16, 22, 0.96));
       box-shadow:
         0 8px 18px rgba(0, 0, 0, 0.72),
         0 0 14px var(--glow-color, rgba(233, 30, 99, 0.3));
     }
 
     .patch-btn:hover::before {
-      border-color: rgba(255, 255, 255, 0.42);
+      border-color: rgba(255, 255, 255, 0.38);
     }
 
     .patch-btn:hover::after {
@@ -216,10 +322,10 @@
     }
 
     .patch-icon {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -231,16 +337,18 @@
     }
 
     .patch-icon svg {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       fill: #ffffff;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
     }
 
     .patch-handle {
-      font-size: 0.68rem;
+      font-size: clamp(0.74rem, 3.3vw, 0.84rem);
       font-weight: 600;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.015em;
       color: var(--text-muted);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -272,235 +380,219 @@
       --accent-color: #ff1744;
       --glow-color: rgba(255, 23, 68, 0.32);
     }
-    .patch-map {
-      --icon-bg: linear-gradient(135deg, #00c853, #00796b);
-      --accent-color: #00e676;
-      --glow-color: rgba(0, 230, 118, 0.32);
-    }
 
-    .woven-tag-link {
-      margin-top: 18px;
+    /* Footer externo debajo del burbujón con mini logo de 3D LAB */
+    .woven-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       padding: 5px 12px;
-      background: rgba(12, 12, 16, 0.92);
-      border: 1px dashed rgba(255, 255, 255, 0.28);
-      border-radius: 7px;
-      font-size: 0.62rem;
+      background: rgba(12, 13, 18, 0.86);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      font-size: 0.64rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.68);
       text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      opacity: 1;
-      z-index: 20;
-      transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
     }
 
-    .woven-tag-link span {
-      color: #ffffff;
-      font-weight: 800;
-    }
-
-    .woven-tag-link svg {
-      width: 12px;
-      height: 12px;
-      fill: #00f2ea;
+    .woven-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(0, 188, 212, 0.55);
+      box-shadow: 0 0 8px rgba(0, 188, 212, 0.3);
       flex-shrink: 0;
     }
 
-    .woven-tag-link:hover,
-    .woven-tag-link:active {
-      border-color: rgba(0, 242, 234, 0.65);
+    .woven-tag strong {
       color: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 0 12px rgba(0, 242, 234, 0.25);
+      font-weight: 700;
     }
 
-    @media (max-width: 540px) {
-      .jersey-print-area {
-        top: 23.5%;
-        bottom: 9.5%;
-        width: 52%;
-        min-width: 190px;
-        gap: 5px;
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .bubble-card {
+        border-radius: 20px;
+        padding: 20px 11px 14px;
+      }
+      .brand-header {
+        min-height: 98px;
       }
       .brand-logo {
-        width: 88px;
+        width: 92px;
       }
-      .stitch-divider {
-        margin: 1px 0;
+      .garment-polo,
+      .garment-chaleco {
+        width: 62px;
       }
-      .patches-list {
-        gap: 5px;
+      .garment-gorra {
+        width: 48px;
+        top: -10px;
       }
       .patch-btn {
-        padding: 5px 8px;
-        gap: 7px;
-        border-radius: 10px;
-      }
-      .patch-btn::before {
-        inset: 2px;
-        border-radius: 8px;
+        padding: 8px 10px;
+        gap: 8px;
       }
       .patch-icon {
-        width: 22px;
-        height: 22px;
-        min-width: 22px;
-        border-radius: 6px;
-      }
-      .patch-icon svg {
-        width: 13px;
-        height: 13px;
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
       }
       .patch-handle {
-        font-size: 0.56rem;
+        font-size: 0.70rem;
       }
-      .woven-tag-link {
-        margin-top: 16px;
+      .woven-tag {
+        font-size: 0.58rem;
         padding: 4px 10px;
-        font-size: 0.56rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="jersey-stage">
-    <div class="jersey-bg-wrapper">
+  <main class="mobile-stage">
+    <section class="bubble-card" aria-label="Enlaces oficiales de Valentina Confecciones">
+
+      <header class="brand-header">
+        <!-- Polo en zona izquierda (marca verde) -->
+        <img
+          src="1_Polo.png"
+          alt="Polo Valentina Confecciones"
+          class="garment-float garment-polo"
+        />
+
+        <!-- Gorra coronando la V del logo -->
+        <img
+          src="1_Gorra.png"
+          alt="Gorra Valentina Confecciones"
+          class="garment-float garment-gorra"
+        />
+
+        <!-- Logo central -->
+        <img
+          src="logo.png"
+          alt="Valentina Confecciones"
+          class="brand-logo"
+        />
+
+        <!-- Chaleco en zona derecha (marca lila) -->
+        <img
+          src="1_chaleco.png"
+          alt="Chaleco Valentina Confecciones"
+          class="garment-float garment-chaleco"
+        />
+      </header>
+
+      <hr class="stitch-divider" />
+
+      <nav class="patches-list">
+        <!-- 1. WhatsApp -->
+        <a
+          href="https://wa.me/5493447432360?text=Hola%20Valentina%20Confecciones%2C%20les%20escribo%20desde%20su%20llavero."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="patch-btn patch-wa"
+          aria-label="WhatsApp"
+        >
+          <div class="patch-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+            </svg>
+          </div>
+          <span class="patch-handle">+54 9 3447 43-2360</span>
+        </a>
+
+        <!-- 2. Página Web -->
+        <a
+          href="https://valentinaconfecciones.com.ar"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="patch-btn patch-web"
+          aria-label="Página Web"
+        >
+          <div class="patch-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.07 16zm2.95-8H5.07a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
+            </svg>
+          </div>
+          <span class="patch-handle">valentinaconfecciones.com.ar</span>
+        </a>
+
+        <!-- 3. Instagram -->
+        <a
+          href="https://instagram.com/confecciones._.valentina?exln=MXg0d3VrNTFhOWc5aA%3D%3D&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="patch-btn patch-ig"
+          aria-label="Instagram"
+        >
+          <div class="patch-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+            </svg>
+          </div>
+          <span class="patch-handle">@confecciones._.valentina</span>
+        </a>
+
+        <!-- 4. TikTok -->
+        <a
+          href="https://www.tiktok.com/@confecciones.valentina?_r=1&_t=ZS-9BW54V5WHKe"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="patch-btn patch-tt"
+          aria-label="TikTok"
+        >
+          <div class="patch-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+            </svg>
+          </div>
+          <span class="patch-handle">@confecciones.valentina</span>
+        </a>
+
+        <!-- 5. YouTube -->
+        <a
+          href="https://youtube.com/@valentina_confecciones?si=rAG07jsYa2z2PdfY"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="patch-btn patch-yt"
+          aria-label="YouTube"
+        >
+          <div class="patch-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <span class="patch-handle">@valentina_confecciones</span>
+        </a>
+      </nav>
+
+    </section>
+
+    <footer class="woven-tag">
       <img
-        src="remera_base.png"
-        alt="Camiseta Valentina Confecciones"
-        class="jersey-base-img"
+        src="logo_3dlab.png"
+        alt="3D LAB"
+        class="woven-logo"
       />
-
-      <section class="jersey-print-area" aria-label="Enlaces oficiales de Valentina Confecciones">
-
-        <header class="brand-header">
-          <img
-            src="logo.png"
-            alt="Valentina Confecciones"
-            class="brand-logo"
-          />
-        </header>
-
-        <hr class="stitch-divider" />
-
-        <nav class="patches-list">
-          <!-- 1. WhatsApp -->
-          <a
-            href="https://wa.me/5493447432360?text=Hola%20Chicos%20les%20escribo%20desde%20su%20llavero."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="patch-btn patch-wa"
-            aria-label="WhatsApp"
-          >
-            <div class="patch-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
-              </svg>
-            </div>
-            <span class="patch-handle">+54 9 3447 43-2360</span>
-          </a>
-
-          <!-- 2. Página Web -->
-          <a
-            href="https://valentinaconfecciones.com.ar"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="patch-btn patch-web"
-            aria-label="Página Web"
-          >
-            <div class="patch-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.07 16zm2.95-8H5.07a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
-              </svg>
-            </div>
-            <span class="patch-handle">Sitio Web Oficial</span>
-          </a>
-
-          <!-- 3. Instagram -->
-          <a
-            href="https://instagram.com/confecciones._.valentina?exln=MXg0d3VrNTFhOWc5aA%3D%3D&utm_source=qr"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="patch-btn patch-ig"
-            aria-label="Instagram"
-          >
-            <div class="patch-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
-              </svg>
-            </div>
-            <span class="patch-handle">@confecciones._.valentina</span>
-          </a>
-
-          <!-- 4. TikTok -->
-          <a
-            href="https://www.tiktok.com/@confecciones.valentina?_r=1&_t=ZS-9BW54V5WHKe"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="patch-btn patch-tt"
-            aria-label="TikTok"
-          >
-            <div class="patch-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
-              </svg>
-            </div>
-            <span class="patch-handle">@confecciones.valentina</span>
-          </a>
-
-          <!-- 5. YouTube -->
-          <a
-            href="https://youtube.com/@valentina_confecciones?si=rAG07jsYa2z2PdfY"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="patch-btn patch-yt"
-            aria-label="YouTube"
-          >
-            <div class="patch-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </div>
-            <span class="patch-handle">@valentina_confecciones</span>
-          </a>
-
-          <!-- 6. Ubicación / Cómo llegar -->
-          <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Confecciones+Valentina,+Juan+Jos%C3%A9+Paso+1527,+E3283+San+Jos%C3%A9,+Entre+R%C3%ADos"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="patch-btn patch-map"
-            aria-label="Vení a vernos"
-          >
-            <div class="patch-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-              </svg>
-            </div>
-            <span class="patch-handle">Vení a vernos</span>
-          </a>
-        </nav>
-
-      </section>
-    </div>
-
-    <a
-      href="https://www.tiktok.com/@3dlab.sanjose?_r=1&_t=ZS-9BYTgF7lesx"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="woven-tag-link"
-      aria-label="Ver 3D LAB en TikTok"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
-      </svg>
-      Powered by <span>3D LAB</span>
-    </a>
+      <span>Powered by <strong>3D LAB</strong></span>
+    </footer>
   </main>
 
 </body>
